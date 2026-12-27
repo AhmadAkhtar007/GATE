@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>GATE: API key dashboard</title>
+    <meta
+      name="description"
+      content="A dashboard for API keys. See the requests, speed, errors, rate limit and callers behind every key."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236fe8cc'/%3E%3Cg fill='none' stroke='%230d1413' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 24.5V15.2a8 8 0 0 1 16 0v9.3M5.5 24.5h21M16 17v3.5'/%3E%3Ccircle cx='16' cy='15.3' r='1.7'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="src/style.css" />
+  </head>
+  <body>
+    <div class="glow" id="glow" aria-hidden="true"></div>
+
+    <div class="win" id="win">
+      <div class="app" id="app">
+        <header class="top">
+          <span class="logo" aria-hidden="true"
+            ><svg viewBox="0 0 32 32">
+              <path d="M8 24.5V15.2a8 8 0 0 1 16 0v9.3M5.5 24.5h21M16 17v3.5" />
+              <circle cx="16" cy="15.3" r="1.7" /></svg
+          ></span>
+          <h1>GATE</h1>
+          <div class="ws">
+            <button
+              type="button"
+              id="wsBtn"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="wsMenu"
+            >
+              <span id="wsName">Tidewater</span
+              ><svg class="i" viewBox="0 0 12 12"><path d="m3 4.5 3 3 3-3" /></svg>
+            </button>
+            <div class="menu" id="wsMenu" role="menu" hidden></div>
+          </div>
+          <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+          <label class="find"
+            ><svg class="i" viewBox="0 0 16 16">
+              <circle cx="7" cy="7" r="4.2" />
+              <path d="m10.2 10.2 3 3" /></svg
+            ><input
+              id="find"
+              type="search"
+              placeholder="Find a key"
+              aria-label="Find a key"
+              autocomplete="off"
+            /><kbd>/</kbd></label
+          >
+        </header>
+
+        <aside class="side" aria-label="API keys">
+          <div class="sidehead">
+            <h2>API keys</h2>
+            <span class="count" id="count">6</span>
+            <button type="button" class="new" id="newKey">
+              <span
+                ><svg class="i" viewBox="0 0 12 12"><path d="M6 2.5v7M2.5 6h7" /></svg></span
+              >New key
+            </button>
+          </div>
+          <div class="keys" id="keys"></div>
+        </aside>
+
+        <main id="main" tabindex="-1"></main>
+      </div>
+    </div>
+
+    <div class="dof" id="dof" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="views" id="views" role="group" aria-label="View">
+      <button type="button" data-view="angle">
+        <svg class="i" viewBox="0 0 16 16"><path d="M3 4.5 13 2.5v11L3 11.5z" /></svg>Angled
+      </button>
+      <button type="button" data-view="flat">
+        <svg class="i" viewBox="0 0 16 16"><path d="M2.5 3.5h11v9h-11z" /></svg>Flat
+      </button>
+    </div>
+
+    <dialog id="dlg" aria-labelledby="dlgTitle"></dialog>
+    <p class="toast" id="toast" role="status"></p>
+    <script src="src/data.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
